@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exercise1</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#e5e5e5;
+    padding:30px;
+}
+
+.container{
+    background:white;
+    padding:20px;
+    width:400px;
+    border:1px solid #aaa;
+}
+
+h2{
+    margin-top:0;
+}
+
+input{
+    width:150px;
+    margin:5px;
+    padding:5px;
+}
+
+button{
+    margin:5px;
+    padding:5px 10px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:15px;
+    line-height:1.8;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Exercise 1</h2>
+
+    Enter First Number:
+    <input type="number" id="num1"><br>
+
+    Enter Second Number:
+    <input type="number" id="num2">
+
+    <button onclick="calculate()">Calculate</button>
+    <button onclick="clearFields()">Clear</button>
+
+    <div class="result">
+        Sum: <span id="sum"></span><br>
+        Difference: <span id="diff"></span><br>
+        Product: <span id="prod"></span><br>
+        Quotient: <span id="quot"></span>
+    </div>
+</div>
+
+<script>
+function calculate(){
+    let n1 = parseFloat(document.getElementById("num1").value);
+    let n2 = parseFloat(document.getElementById("num2").value);
+
+    document.getElementById("sum").innerHTML = n1 + n2;
+    document.getElementById("diff").innerHTML = n1 - n2;
+    document.getElementById("prod").innerHTML = n1 * n2;
+
+    if(n2 === 0){
+        document.getElementById("quot").innerHTML = "Cannot divide by 0";
+    } else {
+        document.getElementById("quot").innerHTML = n1 / n2;
+    }
+}
+
+function clearFields(){
+    document.getElementById("num1").value = "";
+    document.getElementById("num2").value = "";
+    document.getElementById("sum").innerHTML = "";
+    document.getElementById("diff").innerHTML = "";
+    document.getElementById("prod").innerHTML = "";
+    document.getElementById("quot").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

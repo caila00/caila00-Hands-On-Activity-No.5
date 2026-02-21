@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 2</title>
+
+  <style>
+    body{
+      font-family: arial;
+      background: white;
+      padding:30px;
+    }
+
+    .container{
+      background: white;
+      padding:20px;
+      width:400px;
+      border: 1px solid #aaa;
+
+    }
+
+   h2{
+    margin-top: 0;
+   }
+
+   input{
+    width: 200px;
+    margin: 5px;
+    padding: 5px;
+   }
+
+   button{
+    margin: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+   }
+
+   #result{
+    margin-top: 15px;
+    font-weight: bold;
+   }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Exercise2</h2>
+
+    First Name:
+    <input type ="text" id="fname"><br>
+
+    Middle Name:
+    <input type="text" id="mname"><br>
+
+    Last Name:
+    <input type="text" id="lname"><br>
+
+    <button onclick="generate()">Generate Fullname</button>
+    <button onclick="clearEntries()">Clear Entries</button>
+
+    <p id="result">Full Name:</p>
+  </div>
+
+  <script>
+    function generate(){
+      let first = document.getElementById("fname").value;
+      let middle = document.getElementById("mname").value;
+      let last = document.getElementById("lname").value;
+
+      let fullname = first +" " + middle + " " + last;
+      
+      document.getElementById("result").innerHTML =
+              "Full Name: " + fullname;
+
+    }
+
+    function clearEntries(){
+      document.getElementById("fname").value= "";
+      document.getElementById("mname").value= "";
+      document.getElementById("lname").value= "";
+      document.getElementById("result").innerHTML = "Full Name:";
+    }
+  </script>
+</body>
+</html>

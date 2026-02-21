@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exercise 3</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#e5e5e5;
+    padding:30px;
+}
+
+.container{
+    background:white;
+    padding:20px;
+    width:400px;
+    border:1px solid #aaa;
+}
+
+h2{
+    margin-top:0;
+}
+
+input{
+    width:150px;
+    margin:5px;
+    padding:5px;
+}
+
+button{
+    margin:5px;
+    padding:5px 10px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:15px;
+    line-height:1.8;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Exercise 3</h2>
+
+    Enter a Number:
+    <input type="number" id="num1"><br>
+ 
+    <button onclick="insert()">Insert</button>
+    <button onclick="DeleteAll()">Delete All</button>
+
+    <p id="result">Numbers:</p>
+
+    <div class="result">
+        Sum: <span id="sum"></span><br>
+        Highest: <span id="high"></span><br>
+        Lowest: <span id="low"></span><br>
+    </div>
+</div>
+
+<script>
+let numbers = []; 
+
+function insert(){
+    let value = document.getElementById("num1").value;
+
+    if(value === "") return; 
+
+    let num = parseFloat(value);
+    numbers.push(num);
+
+    document.getElementById("num1").value = "";
+
+    display();
+}
+
+function display(){
+
+    document.getElementById("result").innerHTML = "Numbers: " + numbers.join(", ");
+
+    let sum = 0;
+    let high = numbers[0];
+    let low = numbers[0];
+
+    for(let i = 0; i < numbers.length; i++){
+        sum += numbers[i];
+
+        if(numbers[i] > high) high = numbers[i];
+        if(numbers[i] < low) low = numbers[i];
+    }
+
+    document.getElementById("sum").innerHTML = sum;
+    document.getElementById("high").innerHTML = high;
+    document.getElementById("low").innerHTML = low;
+}
+
+function DeleteAll(){
+     numbers = []; 
+
+    document.getElementById("num1").value = "";
+    document.getElementById("result").innerHTML = "Numbers:";
+    document.getElementById("sum").innerHTML = "";
+    document.getElementById("high").innerHTML = "";
+    document.getElementById("low").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
